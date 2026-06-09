@@ -1,0 +1,500 @@
+#############################################
+#  MODBUS – ERV HF5111SC (U1-U9)
+#############################################
+modbus:
+  - name: "ERV"
+    type: tcp
+    host: "10.221.0.29"
+    port: 8899
+    delay: 5
+    timeout: 10
+    retries: 5
+    message_wait_milliseconds: 300
+    #################################
+    # SWITCHES
+    #################################
+    switches:
+
+      # ===== U1 =====
+      - name: "ERV U1 Power"
+        slave: 1
+        address: 1
+        write_type: holding
+        command_on: 1
+        command_off: 0
+        verify:
+          input_type: holding
+          address: 1
+          state_on: 1
+          state_off: 0
+
+      # ===== U2 =====
+      - name: "ERV U2 Power"
+        slave: 2
+        address: 1
+        write_type: holding
+        command_on: 1
+        command_off: 0
+
+      # ===== U3 =====
+      - name: "ERV U3 Power"
+        slave: 3
+        address: 1
+        write_type: holding
+        command_on: 1
+        command_off: 0
+
+      # ===== U4 =====
+      - name: "ERV U4 Power"
+        slave: 4
+        address: 1
+        write_type: holding
+        command_on: 1
+        command_off: 0
+
+      # ===== U5 =====
+      - name: "ERV U5 Power"
+        slave: 5
+        address: 1
+        write_type: holding
+        command_on: 1
+        command_off: 0
+
+      # ===== U6 =====
+      - name: "ERV U6 Power"
+        slave: 6
+        address: 1
+        write_type: holding
+        command_on: 1
+        command_off: 0
+
+      # ===== U7 =====
+      - name: "ERV U7 Power"
+        slave: 7
+        address: 1
+        write_type: holding
+        command_on: 1
+        command_off: 0
+
+      # ===== U8 =====
+      - name: "ERV U8 Power"
+        slave: 8
+        address: 1
+        write_type: holding
+        command_on: 1
+        command_off: 0
+
+      # ===== U9 =====
+      - name: "ERV U9 Power"
+        slave: 9
+        address: 1
+        write_type: holding
+        command_on: 1
+        command_off: 0
+
+    #################################
+    # SENSORS
+    #################################
+    sensors:
+
+      #################################
+      # ===== U1 =====
+      #################################
+      - name: "ERV U1 Mode"
+        slave: 1
+        address: 2
+        input_type: holding
+        data_type: uint16
+        scan_interval: 30
+
+      - name: "ERV U1 Air"
+        slave: 1
+        address: 3
+        input_type: holding
+        data_type: uint16
+        scan_interval: 30
+
+      - name: "ERV U1 Remain Hours"
+        slave: 1
+        address: 11
+        input_type: holding
+        data_type: uint16
+        scan_interval: 60
+
+      - name: "ERV U1 Replace Hours"
+        slave: 1
+        address: 13
+        input_type: holding
+        data_type: uint16
+        scan_interval: 60
+
+      #################################
+      # ===== U2 =====
+      #################################
+      - name: "ERV U2 Mode"
+        slave: 2
+        address: 2
+        input_type: holding
+        data_type: uint16
+        scan_interval: 30
+
+      - name: "ERV U2 Air"
+        slave: 2
+        address: 3
+        input_type: holding
+        data_type: uint16
+        scan_interval: 30
+
+      - name: "ERV U2 Remain Hours"
+        slave: 2
+        address: 11
+        input_type: holding
+        data_type: uint16
+        scan_interval: 60
+
+      - name: "ERV U2 Replace Hours"
+        slave: 2
+        address: 13
+        input_type: holding
+        data_type: uint16
+        scan_interval: 60
+
+      #################################
+      # ===== U3 =====
+      #################################
+      - name: "ERV U3 Mode"
+        slave: 3
+        address: 2
+        input_type: holding
+        data_type: uint16
+        scan_interval: 30
+
+      - name: "ERV U3 Air"
+        slave: 3
+        address: 3
+        input_type: holding
+        data_type: uint16
+        scan_interval: 30
+
+      - name: "ERV U3 Remain Hours"
+        slave: 3
+        address: 11
+        input_type: holding
+        data_type: uint16
+        scan_interval: 60
+
+      - name: "ERV U3 Replace Hours"
+        slave: 3
+        address: 13
+        input_type: holding
+        data_type: uint16
+        scan_interval: 60
+
+      #################################
+      # ===== U4 =====
+      #################################
+      - name: "ERV U4 Mode"
+        slave: 4
+        address: 2
+        input_type: holding
+        data_type: uint16
+        scan_interval: 30
+
+      - name: "ERV U4 Air"
+        slave: 4
+        address: 3
+        input_type: holding
+        data_type: uint16
+        scan_interval: 30
+
+      - name: "ERV U4 Remain Hours"
+        slave: 4
+        address: 11
+        input_type: holding
+        data_type: uint16
+        scan_interval: 60
+
+      - name: "ERV U4 Replace Hours"
+        slave: 4
+        address: 13
+        input_type: holding
+        data_type: uint16
+        scan_interval: 60
+
+      #################################
+      # ===== U5 =====
+      #################################
+      - name: "ERV U5 Mode"
+        slave: 5
+        address: 2
+        input_type: holding
+        data_type: uint16
+        scan_interval: 30
+
+      - name: "ERV U5 Air"
+        slave: 5
+        address: 3
+        input_type: holding
+        data_type: uint16
+        scan_interval: 30
+
+      - name: "ERV U5 Remain Hours"
+        slave: 5
+        address: 11
+        input_type: holding
+        data_type: uint16
+        scan_interval: 60
+
+      - name: "ERV U5 Replace Hours"
+        slave: 5
+        address: 13
+        input_type: holding
+        data_type: uint16
+        scan_interval: 60
+
+      #################################
+      # ===== U6 =====
+      #################################
+      - name: "ERV U6 Mode"
+        slave: 6
+        address: 2
+        input_type: holding
+        data_type: uint16
+        scan_interval: 30
+
+      - name: "ERV U6 Air"
+        slave: 6
+        address: 3
+        input_type: holding
+        data_type: uint16
+        scan_interval: 30
+
+      - name: "ERV U6 Remain Hours"
+        slave: 6
+        address: 11
+        input_type: holding
+        data_type: uint16
+        scan_interval: 60
+
+      - name: "ERV U6 Replace Hours"
+        slave: 6
+        address: 13
+        input_type: holding
+        data_type: uint16
+        scan_interval: 60
+
+      #################################
+      # ===== U7 =====
+      #################################
+      - name: "ERV U7 Mode"
+        slave: 7
+        address: 2
+        input_type: holding
+        data_type: uint16
+        scan_interval: 30
+
+      - name: "ERV U7 Air"
+        slave: 7
+        address: 3
+        input_type: holding
+        data_type: uint16
+        scan_interval: 30
+
+      - name: "ERV U7 Remain Hours"
+        slave: 7
+        address: 11
+        input_type: holding
+        data_type: uint16
+        scan_interval: 60
+
+      - name: "ERV U7 Replace Hours"
+        slave: 7
+        address: 13
+        input_type: holding
+        data_type: uint16
+        scan_interval: 60
+
+      #################################
+      # ===== U8 =====
+      #################################
+      - name: "ERV U8 Mode"
+        slave: 8
+        address: 2
+        input_type: holding
+        data_type: uint16
+        scan_interval: 30
+
+      - name: "ERV U8 Air"
+        slave: 8
+        address: 3
+        input_type: holding
+        data_type: uint16
+        scan_interval: 30
+
+      - name: "ERV U8 Remain Hours"
+        slave: 8
+        address: 11
+        input_type: holding
+        data_type: uint16
+        scan_interval: 60
+
+      - name: "ERV U8 Replace Hours"
+        slave: 8
+        address: 13
+        input_type: holding
+        data_type: uint16
+        scan_interval: 60
+
+      #################################
+      # ===== U9 =====
+      #################################
+      - name: "ERV U9 Mode"
+        slave: 9
+        address: 2
+        input_type: holding
+        data_type: uint16
+        scan_interval: 30
+
+      - name: "ERV U9 Air"
+        slave: 9
+        address: 3
+        input_type: holding
+        data_type: uint16
+        scan_interval: 30
+
+      - name: "ERV U9 Remain Hours"
+        slave: 9
+        address: 11
+        input_type: holding
+        data_type: uint16
+        scan_interval: 60
+
+      - name: "ERV U9 Replace Hours"
+        slave: 9
+        address: 13
+        input_type: holding
+        data_type: uint16
+        scan_interval: 60
+
+#############################################
+#  TEMPLATE – ERV LABELS
+#############################################
+template:
+  - sensor:
+
+      # ===== U1 =====
+      - name: "ERV U1 Air Label"
+        unique_id: erv_u1_air_label
+        state: >
+          {% set v = states('sensor.erv_u1_air_2') | int(-1) %}
+          {{ {1:'Low', 3:'High'}.get(v, 'Unknown') }}
+
+      - name: "ERV U1 Mode Label"
+        unique_id: erv_u1_mode_label
+        state: >
+          {% set v = states('sensor.erv_u1_mode_2') | int(-1) %}
+          {{ {0:'Heat-Exchange', 1:'Normal'}.get(v, 'Unknown') }}
+
+      # ===== U2 =====
+      - name: "ERV U2 Air Label"
+        unique_id: erv_u2_air_label
+        state: >
+          {% set v = states('sensor.erv_u2_air_2') | int(-1) %}
+          {{ {1:'Low', 3:'High'}.get(v, 'Unknown') }}
+
+      - name: "ERV U2 Mode Label"
+        unique_id: erv_u2_mode_label
+        state: >
+          {% set v = states('sensor.erv_u2_mode_2') | int(-1) %}
+          {{ {0:'Heat-Exchange', 1:'Normal'}.get(v, 'Unknown') }}
+
+      # ===== U3 =====
+      - name: "ERV U3 Air Label"
+        unique_id: erv_u3_air_label
+        state: >
+          {% set v = states('sensor.erv_u3_air_2') | int(-1) %}
+          {{ {1:'Low', 3:'High'}.get(v, 'Unknown') }}
+
+      - name: "ERV U3 Mode Label"
+        unique_id: erv_u3_mode_label
+        state: >
+          {% set v = states('sensor.erv_u3_mode_2') | int(-1) %}
+          {{ {0:'Heat-Exchange', 1:'Normal'}.get(v, 'Unknown') }}
+
+      # ===== U4 =====
+      - name: "ERV U4 Air Label"
+        unique_id: erv_u4_air_label
+        state: >
+          {% set v = states('sensor.erv_u4_air_2') | int(-1) %}
+          {{ {1:'Low', 3:'High'}.get(v, 'Unknown') }}
+
+      - name: "ERV U4 Mode Label"
+        unique_id: erv_u4_mode_label
+        state: >
+          {% set v = states('sensor.erv_u4_mode_2') | int(-1) %}
+          {{ {0:'Heat-Exchange', 1:'Normal'}.get(v, 'Unknown') }}
+
+      # ===== U5 =====
+      - name: "ERV U5 Air Label"
+        unique_id: erv_u5_air_label
+        state: >
+          {% set v = states('sensor.erv_u5_air_2') | int(-1) %}
+          {{ {1:'Low', 3:'High'}.get(v, 'Unknown') }}
+
+      - name: "ERV U5 Mode Label"
+        unique_id: erv_u5_mode_label
+        state: >
+          {% set v = states('sensor.erv_u5_mode_2') | int(-1) %}
+          {{ {0:'Heat-Exchange', 1:'Normal'}.get(v, 'Unknown') }}
+
+      # ===== U6 =====
+      - name: "ERV U6 Air Label"
+        unique_id: erv_u6_air_label
+        state: >
+          {% set v = states('sensor.erv_u6_air_2') | int(-1) %}
+          {{ {1:'Low', 3:'High'}.get(v, 'Unknown') }}
+
+      - name: "ERV U6 Mode Label"
+        unique_id: erv_u6_mode_label
+        state: >
+          {% set v = states('sensor.erv_u6_mode_2') | int(-1) %}
+          {{ {0:'Heat-Exchange', 1:'Normal'}.get(v, 'Unknown') }}
+
+      # ===== U7 =====
+      - name: "ERV U7 Air Label"
+        unique_id: erv_u7_air_label
+        state: >
+          {% set v = states('sensor.erv_u7_air_2') | int(-1) %}
+          {{ {1:'Low', 3:'High'}.get(v, 'Unknown') }}
+
+      - name: "ERV U7 Mode Label"
+        unique_id: erv_u7_mode_label
+        state: >
+          {% set v = states('sensor.erv_u7_mode_2') | int(-1) %}
+          {{ {0:'Heat-Exchange', 1:'Normal'}.get(v, 'Unknown') }}
+
+      # ===== U8 =====
+      - name: "ERV U8 Air Label"
+        unique_id: erv_u8_air_label
+        state: >
+          {% set v = states('sensor.erv_u8_air_2') | int(-1) %}
+          {{ {1:'Low', 3:'High'}.get(v, 'Unknown') }}
+
+      - name: "ERV U8 Mode Label"
+        unique_id: erv_u8_mode_label
+        state: >
+          {% set v = states('sensor.erv_u8_mode_2') | int(-1) %}
+          {{ {0:'Heat-Exchange', 1:'Normal'}.get(v, 'Unknown') }}
+
+      # ===== U9 =====
+      - name: "ERV U9 Air Label"
+        unique_id: erv_u9_air_label
+        state: >
+          {% set v = states('sensor.erv_u9_air_2') | int(-1) %}
+          {{ {1:'Low', 3:'High'}.get(v, 'Unknown') }}
+
+      - name: "ERV U9 Mode Label"
+        unique_id: erv_u9_mode_label
+        state: >
+          {% set v = states('sensor.erv_u9_mode_2') | int(-1) %}
+          {{ {0:'Heat-Exchange', 1:'Normal'}.get(v, 'Unknown') }}
